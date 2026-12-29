@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Mustafa Gotori — Generative AI Engineer | Data Science | Full Stack Developer</title>
+<meta name="description" content="Md Mustafa Gotori — 2026 Artificial Intelligence and Data Science graduate, Generative AI Engineer and Full Stack Developer based in Bangalore, India. Open to AI/GenAI and Full Stack fresher roles, immediate joiner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04070f; --bg2:#070d1d; --card:rgba(15,25,48,.66); --card2:#101d38;
+    --text:#eef3ff; --muted:#9db1d4; --accent:#38bdf8; --accent2:#818cf8; --accent3:#34d399; --gold:#fbbf24;
+    --border:rgba(96,140,220,.22); --radius:22px;
+    --grad:linear-gradient(92deg,#38bdf8,#818cf8 55%,#e879f9);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+  ::selection{background:rgba(56,189,248,.45)}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+
+  .orb{position:fixed;border-radius:50%;filter:blur(100px);opacity:.48;z-index:0;pointer-events:none}
+  .orb.a{width:560px;height:560px;background:#0b4a73;top:-220px;left:-160px}
+  .orb.b{width:500px;height:500px;background:#2e2a72;top:26%;right:-230px}
+  .orb.c{width:440px;height:440px;background:#0d3f3a;bottom:-220px;left:26%}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(96,140,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(96,140,220,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 92% 58% at 50% 0%,#000 28%,transparent 76%)}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(4,7,15,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px}
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text)}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav .links a{color:var(--muted);margin-left:24px;font-size:.94rem;font-weight:500;position:relative}
+  nav .links a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--grad);transition:width .25s ease}
+  nav .links a:hover{color:var(--text)}
+  nav .links a:hover::after{width:100%}
+  .nav-cta{border:1px solid var(--accent);color:var(--accent)!important;padding:7px 17px;border-radius:999px}
+  .nav-cta::after{display:none}
+  .nav-cta:hover{background:rgba(56,189,248,.13)}
+
+  /* 1. HERO — same as reference: tagline, big hi, one line, visual */
+  header{padding:96px 0 64px;text-align:center;position:relative}
+  .kicker{font-family:'JetBrains Mono',monospace;color:var(--accent3);letter-spacing:.26em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin-bottom:20px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.1);color:#6ee7b7;border:1px solid rgba(52,211,153,.42);padding:6px 16px;border-radius:999px;font-size:.86rem;font-weight:600;margin-bottom:28px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{font-size:4.1rem;line-height:1.04;font-weight:900;letter-spacing:-.025em}
+  h1 .name{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{color:var(--muted);font-size:1.22rem;max-width:740px;margin:24px auto 8px}
+  .hero-sub b{color:var(--text)}
+  .typing{font-family:'JetBrains Mono',monospace;font-size:1.02rem;color:var(--accent);min-height:1.7em;margin:12px 0 36px;font-weight:700}
+  .typing::after{content:'▍';animation:blink 1s steps(1) infinite;color:var(--accent2)}
+  @keyframes blink{50%{opacity:0}}
+  .photo-ring{width:216px;height:216px;margin:0 auto 38px;border-radius:50%;padding:5px;background:var(--grad);box-shadow:0 26px 70px rgba(56,189,248,.38);animation:float 5s ease-in-out infinite}
+  .photo-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .btn{display:inline-block;padding:13px 28px;border-radius:14px;font-weight:700;margin:0 8px 12px;border:1px solid var(--accent);transition:transform .15s ease,box-shadow .15s ease}
+  .btn.primary{background:var(--grad);color:#04070f;border:none;box-shadow:0 14px 36px rgba(99,140,248,.42)}
+  .btn.ghost{color:var(--accent);background:rgba(56,189,248,.05)}
+  .btn:hover{transform:translateY(-2px)}
+
+  /* 2. SKILLS MARQUEE — two rows like reference */
+  .marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(7,13,29,.88);padding:15px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
+  .marquee + .marquee{border-top:none}
+  .marquee-track{display:inline-block;animation:scroll 34s linear infinite;color:var(--muted);font-weight:600;letter-spacing:.05em;font-family:'JetBrains Mono',monospace;font-size:.93rem}
+  .marquee.reverse .marquee-track{animation-direction:reverse}
+  .marquee-track b{color:var(--accent)}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  section{padding:82px 0;position:relative;z-index:2}
+  .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.26em;text-transform:uppercase;font-size:.77rem;font-weight:700;margin-bottom:13px}
+  h2{font-size:2.3rem;line-height:1.16;font-weight:850;letter-spacing:-.018em;margin-bottom:17px}
+  h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);max-width:850px;font-size:1.08rem}
+  .lead b{color:var(--text)}
+
+  /* 3. ABOUT — Behind the code */
+  .about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:46px;align-items:center}
+  .about-photo{position:relative;justify-self:center}
+  .about-photo::before{content:'';position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--accent);border-radius:24px;opacity:.5}
+  .about-photo::after{content:'';position:absolute;inset:-14px;border-radius:30px;background:radial-gradient(circle at 50% 40%,rgba(56,189,248,.22),transparent 68%);z-index:-1}
+  .about-photo img{position:relative;width:100%;max-width:340px;border-radius:24px;display:block;box-shadow:0 26px 58px rgba(0,0,0,.52)}
+  .stack{margin-top:30px}
+  .stack .label{color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:12px}
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pill{background:rgba(16,29,56,.9);border:1px solid var(--border);padding:8px 16px;border-radius:999px;font-weight:600;font-size:.93rem;transition:border-color .15s ease,transform .15s ease}
+  .pill:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:36px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:29px;backdrop-filter:blur(10px);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:0;transition:opacity .18s ease}
+  .card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.68);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .card:hover::before{opacity:1}
+  .card .num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:800;line-height:1;margin-bottom:15px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card h3{font-size:1.18rem;margin-bottom:5px}
+  .card .level{color:var(--gold);font-size:.81rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}
+  .card p{color:var(--muted);font-size:.97rem}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+  .tag{background:rgba(16,29,56,.92);border:1px solid var(--border);color:var(--muted);font-size:.79rem;padding:3px 11px;border-radius:999px;font-weight:600}
+
+  /* 6. PROJECTS — Featured works */
+  .project{padding:0}
+  .project .visual{height:158px;position:relative;display:flex;align-items:flex-end;padding:20px;overflow:hidden}
+  .project .visual::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:34px 34px}
+  .project .visual.v1{background:linear-gradient(135deg,#075985,#4f46e5)}
+  .project .visual.v2{background:linear-gradient(135deg,#065f46,#0e7490)}
+  .project .visual.v3{background:linear-gradient(135deg,#6d28d9,#be185d)}
+  .project .visual .big{position:relative;font-family:'JetBrains Mono',monospace;font-size:3.1rem;font-weight:800;color:rgba(255,255,255,.92);line-height:1}
+  .project .visual .kind{position:relative;margin-left:auto;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:5px 12px;border-radius:999px;font-family:'JetBrains Mono',monospace}
+  .project .body{padding:25px 27px 28px}
+  .project a{font-weight:700}
+  .project a:hover{text-decoration:underline}
+
+  /* 7. EDUCATION */
+  .timeline{border-left:2px solid var(--border);margin:38px 0 0 8px;padding-left:32px}
+  .timeline .item{position:relative;margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:23px 26px;backdrop-filter:blur(9px);transition:border-color .15s ease,transform .15s ease}
+  .timeline .item:hover{border-color:rgba(56,189,248,.6);transform:translateX(4px)}
+  .timeline .item::before{content:'';position:absolute;left:-42px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 6px rgba(56,189,248,.14)}
+  .timeline h3{font-size:1.14rem}
+  .timeline .meta{color:var(--accent);font-size:.92rem;font-weight:600;margin-top:5px;font-family:'JetBrains Mono',monospace}
+  .timeline p{color:var(--muted)}
+
+  /* 8. CONTACT */
+  .contact-box{background:linear-gradient(135deg,rgba(13,32,66,.94),rgba(40,29,88,.9));border:1px solid rgba(129,140,248,.48);border-radius:28px;padding:56px 34px;text-align:center;box-shadow:0 30px 68px rgba(0,0,0,.46);position:relative;overflow:hidden}
+  .contact-box::before{content:'';position:absolute;inset:0;background:radial-gradient(560px 240px at 50% -10%,rgba(56,189,248,.28),transparent 65%)}
+  .contact-box > *{position:relative}
+  .contact-box p{color:var(--muted);max-width:650px;margin:0 auto 30px;font-size:1.06rem}
+  footer{padding:34px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:.95rem;position:relative;z-index:2;background:rgba(4,7,15,.85)}
+  footer a{margin:0 9px;font-weight:600}
+  footer a:hover{text-decoration:underline}
+
+
+  /* CONTACT — like reference */
+  .contact-title{font-size:5.2rem;font-weight:900;letter-spacing:-.03em;line-height:1;text-align:center;background:linear-gradient(180deg,#f1f5f9,#64748b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .contact-line{width:92px;height:5px;border-radius:999px;background:linear-gradient(90deg,#dc2626,#f59e0b);margin:26px auto 52px}
+  .contact-form{max-width:620px;margin:0 auto;text-align:left}
+  .contact-form label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 9px}
+  .contact-form input,.contact-form textarea{width:100%;background:rgba(255,255,255,.035);border:1px solid rgba(245,158,11,.32);border-radius:14px;padding:16px 18px;color:var(--text);font-family:inherit;font-size:1rem;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+  .contact-form textarea{min-height:148px;resize:vertical}
+  .contact-form input:focus,.contact-form textarea:focus{border-color:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.14)}
+  .send-btn{width:100%;margin-top:34px;border:none;cursor:pointer;padding:19px 28px;border-radius:999px;background:linear-gradient(90deg,#7f1d1d,#dc2626 38%,#f97316 72%,#f59e0b);color:#fff;font-family:inherit;font-size:1rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 42px rgba(220,38,38,.32);transition:transform .15s ease,box-shadow .15s ease}
+  .send-btn:hover{transform:translateY(-2px);box-shadow:0 24px 52px rgba(249,115,22,.4)}
+  .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 42px;margin-top:58px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.92rem}
+  .contact-links a{color:var(--muted)}
+  .contact-links a:hover{color:var(--text);text-decoration:none}
+  @media(max-width:760px){.contact-title{font-size:3.1rem}}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .68s ease,transform .68s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media(max-width:760px){
+    h1{font-size:2.6rem}
+    .about-grid{grid-template-columns:1fr}
+    nav .links a:not(.nav-cta){display:none}
+    header{padding-top:64px}
+    section{padding:62px 0}
+  }
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <span class="logo">mustafa<span>.dev</span></span>
+    <span class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="nav-cta" href="#contact">Hire Me</a>
+    </span>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<header>
+  <div class="wrap">
+    <p class="kicker">Your friendly neighborhood AI engineer</p>
+    <span class="badge"><i></i> Open to work · Immediate joiner · Bangalore, India</span>
+    <h1>Hi, I'm <span class="name">Mustafa.</span></h1>
+    <p class="hero-sub">a <b>generative AI, data science &amp; full stack developer</b> driven by building intelligent, fast and thoughtful digital products</p>
+    <p class="typing" id="typing"></p>
+    <div class="photo-ring"><img src="profile.jpg" alt="Md Mustafa Gotori"></div>
+    <div>
+      <a class="btn primary" href="resume.pdf" download>Download Resume</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/md-mustafa-gotori/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/MdMustafaG" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<!-- 2. SKILLS MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    Python <b>·</b> Generative AI <b>·</b> Gemini API <b>·</b> Machine Learning <b>·</b> React.js <b>·</b> JavaScript <b>·</b> Node.js <b>·</b> REST API <b>·</b> Java <b>·</b> MySQL <b>·</b> SQL <b>·</b> AWS <b>·</b> Git <b>·</b> GitHub <b>·</b>&nbsp;
+    Python <b>·</b> Generative AI <b>·</b> Gemini API <b>·</b> Machine Learning <b>·</b> React.js <b>·</b> JavaScript <b>·</b> Node.js <b>·</b> REST API <b>·</b> Java <b>·</b> MySQL <b>·</b> SQL <b>·</b> AWS <b>·</b> Git <b>·</b> GitHub <b>·</b>&nbsp;
+  </div>
+</div>
+<div class="marquee reverse" aria-hidden="true">
+  <div class="marquee-track">
+    Data Science <b>·</b> Power BI <b>·</b> Tableau <b>·</b> Streamlit <b>·</b> LLM Apps <b>·</b> AI Agents <b>·</b> HTML5 <b>·</b> CSS3 <b>·</b> Responsive Design <b>·</b> VS Code <b>·</b> Cursor <b>·</b> Copilot <b>·</b> ChatGPT <b>·</b> Claude <b>·</b>&nbsp;
+    Data Science <b>·</b> Power BI <b>·</b> Tableau <b>·</b> Streamlit <b>·</b> LLM Apps <b>·</b> AI Agents <b>·</b> HTML5 <b>·</b> CSS3 <b>·</b> Responsive Design <b>·</b> VS Code <b>·</b> Cursor <b>·</b> Copilot <b>·</b> ChatGPT <b>·</b> Claude <b>·</b>&nbsp;
+  </div>
+</div>
+
+<!-- 3. ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <p class="eyebrow">Behind the code</p>
+    <div class="about-grid">
+      <div>
+        <h2>Md Mustafa <span class="grad">Gotori.</span></h2>
+        <p class="lead">I'm a <b>2026 Artificial Intelligence and Data Science graduate</b> from RNS Institute of Technology, Bengaluru, based in Bangalore. Through AI internships and developer roles, I focus on <b>Python, Generative AI, React.js and Node.js</b>, building intelligent, cloud-ready web applications end to end. I truly enjoy turning ideas into production-ready products — and I'm available to join immediately, open to relocating anywhere in India. Let's build something incredible together!</p>
+        <div class="stack">
+          <p class="label">Primary tech stack</p>
+          <div class="pills">
+            <span class="pill">Python</span><span class="pill">React</span><span class="pill">Node.js</span>
+            <span class="pill">Java</span><span class="pill">MySQL</span><span class="pill">AWS</span><span class="pill">Git</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-photo"><img src="profile.jpg" alt="Md Mustafa Gotori"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TECHNICAL SKILLS -->
+<section id="skills">
+  <div class="wrap reveal">
+    <p class="eyebrow">System specifications</p>
+    <h2>Technical <span class="grad">Skills</span></h2>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Generative AI &amp; Machine Learning</h3>
+        <p class="level">Core strength</p>
+        <p>Building AI features with Python, Generative AI and LLM APIs like Gemini, machine learning models, and data analysis with Power BI and Tableau.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Frontend Development</h3>
+        <p class="level">Proficient</p>
+        <p>Building responsive, accessible interfaces with React.js, modern JavaScript, and clean HTML/CSS design.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Backend Development</h3>
+        <p class="level">Proficient</p>
+        <p>Designing and integrating REST APIs with Node.js, Python and Java, focused on performance, scalability, and clean architecture.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Database &amp; Cloud</h3>
+        <p class="level">Proficient</p>
+        <p>Structuring SQL and MySQL databases and deploying cloud-ready, production-grade applications on AWS.</p>
+      </div>
+      <div class="card">
+        <div class="num">05</div>
+        <h3>Tools &amp; AI Workflow</h3>
+        <p class="level">Daily driver</p>
+        <p>Working fluently across Git, GitHub and VS Code, with AI coding tools like Cursor, Copilot, ChatGPT, Gemini and Claude to ship end-to-end product solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. KEY HIGHLIGHTS -->
+<section id="highlights">
+  <div class="wrap reveal">
+    <p class="eyebrow">Proof of work</p>
+    <h2>Key <span class="grad">Highlights</span></h2>
+    <div class="grid">
+      <div class="card">
+        <h3>13 AI Projects in One Fellowship</h3>
+        <p>Completed 13 AI projects and built autonomous AI agents during the LearnersByte — Bharat Unnati AI Fellowship.</p>
+      </div>
+      <div class="card">
+        <h3>KaRaMa VS, Live on the Web</h3>
+        <p>A full-stack AI web application powered by the Gemini AI API with an AWS backend and SQL database, deployed live.</p>
+      </div>
+      <div class="card">
+        <h3>AI Internship Builds</h3>
+        <p>Built Mini Alexa, FlowCast, and a Moderna mRNA vaccine clinical safety and dosage intelligence platform at Internmo.</p>
+      </div>
+      <div class="card">
+        <h3>Software Developer / AI Engineer</h3>
+        <p>Developed web applications with React, Python, HTML/CSS/JavaScript and AWS at KaRama Intelligence Technology.</p>
+      </div>
+      <div class="card">
+        <h3>Tested LLM Evaluation Tool</h3>
+        <p>Built a groundedness checker for AI answers with a Streamlit interface and automated tests, submitted as a take-home project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap reveal">
+    <p class="eyebrow">Mission log</p>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <h3>AI Intern — Internmo</h3>
+        <p class="meta">Jul 2026 – Nov 2026</p>
+        <p>Built AI projects including Mini Alexa, FlowCast, and a Moderna mRNA vaccine clinical safety and dosage intelligence platform.</p>
+      </div>
+      <div class="item">
+        <h3>AI Trainee — LearnersByte, Bharat Unnati AI Fellowship</h3>
+        <p class="meta">Jan 2026 – May 2026</p>
+        <p>Completed 13 AI projects and built autonomous AI agents as part of the fellowship.</p>
+      </div>
+      <div class="item">
+        <h3>Software Developer / AI Engineer — KaRama Intelligence Technology</h3>
+        <p class="meta">Oct 2025 – Dec 2025</p>
+        <p>Developed web applications with React, Python, HTML/CSS/JavaScript and AWS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <p class="eyebrow">Featured works</p>
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card project">
+        <div class="visual v1"><span class="big">01</span><span class="kind">Live Product</span></div>
+        <div class="body">
+          <h3>KaRaMa VS</h3>
+          <p>A full-stack AI web application powered by the Gemini AI API, with an AWS backend and SQL database — live on the web.</p>
+          <div class="tags"><span class="tag">Gemini AI API</span><span class="tag">React</span><span class="tag">AWS</span><span class="tag">SQL</span></div>
+          <a href="https://www.karamavs.com/" target="_blank" rel="noopener">Visit live site →</a>
+        </div>
+      </div>
+      <div class="card project">
+        <div class="visual v2"><span class="big">02</span><span class="kind">Healthcare AI</span></div>
+        <div class="body">
+          <h3>AI-Powered Healthcare Platform</h3>
+          <p>An AI-powered healthcare, diagnostics and wellness platform built with Python, focused on health recommendations.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Healthcare AI</span></div>
+          <a href="https://github.com/MdMustafaG/Health-Recomandation-System-1" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="card project">
+        <div class="visual v3"><span class="big">03</span><span class="kind">LLM Evaluation</span></div>
+        <div class="body">
+          <h3>Grounded Checker</h3>
+          <p>A checker that takes a reference document and an AI-generated answer, then gives a verdict per claim — deterministic keyword, number, negation and synonym checks, a Streamlit interface and automated tests.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">LLM Evaluation</span><span class="tag">Testing</span></div>
+          <a href="https://github.com/MdMustafaG/grounded-checke" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. EDUCATION -->
+<section id="education">
+  <div class="wrap reveal">
+    <p class="eyebrow">Training</p>
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="item">
+        <h3>B.E. — Artificial Intelligence and Data Science</h3>
+        <p class="meta">RNS Institute of Technology, Bengaluru · 2026 · CGPA 7.72/10</p>
+      </div>
+      <div class="item">
+        <h3>Diploma — Computer Science and Engineering</h3>
+        <p class="meta">Government Polytechnic Gulbarga · 2023 · CGPA 8.12/10</p>
+      </div>
+      <div class="item">
+        <h3>10th Standard</h3>
+        <p class="meta">St. Mary's English Medium High School, Gulbarga · 2020 · 72.48%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACT -->
+<section id="contact">
+  <div class="wrap reveal">
+    <h2 class="contact-title">CONTACT.</h2>
+    <div class="contact-line"></div>
+    <form class="contact-form" id="contactForm">
+      <label for="cfName">Your Name</label>
+      <input id="cfName" type="text" placeholder="Your name" required>
+      <label for="cfEmail">Your Email</label>
+      <input id="cfEmail" type="email" placeholder="you@company.com" required>
+      <label for="cfMessage">Message</label>
+      <textarea id="cfMessage" placeholder="Let's build something incredible." required></textarea>
+      <button class="send-btn" type="submit">Send Message &#9992;</button>
+    </form>
+    <div class="contact-links">
+      <span>&#9993; mdmustafagotori@gmail.com</span>
+      <span>&#9742; +91 7019250334</span>
+      <a href="https://www.linkedin.com/in/md-mustafa-gotori/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/MdMustafaG" target="_blank" rel="noopener">GitHub</a>
+      <a href="resume.pdf" download>Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">&copy; 2026 Md Mustafa Gotori &middot; Built with HTML, CSS &amp; JavaScript</div>
+</footer>
+
+<script>
+  (function(){
+    var roles = [
+      'Generative AI Engineer',
+      'Full Stack Developer',
+      'Data Science Enthusiast',
+      'AI & Cloud Engineer',
+      'Artificial Intelligence and Data Science Graduate'
+    ];
+    var el = document.getElementById('typing');
+    var role = 0, char = 0, deleting = false;
+    function tick(){
+      var word = roles[role];
+      el.textContent = word.slice(0, char);
+      if(!deleting){
+        if(char < word.length){ char++; setTimeout(tick, 55); }
+        else { deleting = true; setTimeout(tick, 1700); }
+      } else {
+        if(char > 0){ char--; setTimeout(tick, 28); }
+        else { deleting = false; role = (role + 1) % roles.length; setTimeout(tick, 320); }
+      }
+    }
+    tick();
+  })();
+
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(i){ i.classList.add('visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.08});
+    items.forEach(function(i){ io.observe(i); });
+  })();
+
+  // Contact form -> opens visitor's email app addressed to Mustafa
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cfName').value;
+    var email = document.getElementById('cfEmail').value;
+    var message = document.getElementById('cfMessage').value;
+    var subject = encodeURIComponent('Portfolio message from ' + name);
+    var body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+    window.location.href = 'mailto:mdmustafagotori@gmail.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
