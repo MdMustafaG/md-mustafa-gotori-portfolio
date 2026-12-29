@@ -451,45 +451,19 @@
   // Contact form -> opens visitor's email app addressed to Mustafa
   document.getElementById('contactForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var btn = document.getElementById('sendBtn');
     var status = document.getElementById('formStatus');
     var name = document.getElementById('cfName').value.trim();
     var email = document.getElementById('cfEmail').value.trim();
     var message = document.getElementById('cfMessage').value.trim();
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
-    status.style.color = '#9db1d4';
-    status.textContent = 'Sending your message...';
-    fetch('https://formsubmit.co/ajax/mdmustafagotori@gmail.com', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        message: message,
-        _subject: 'Portfolio message from ' + name,
-        _template: 'table'
-      })
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if(data.success === 'true' || data.success === true){
-        status.style.color = '#34d399';
-        status.textContent = 'Message sent successfully. Thank you!';
-        document.getElementById('contactForm').reset();
-      } else {
-        status.style.color = '#fbbf24';
-        status.textContent = 'Almost done: please check Gmail activation, then try again.';
-      }
-    })
-    .catch(function(){
-      status.style.color = '#f87171';
-      status.textContent = 'Could not send. Please email mdmustafagotori@gmail.com directly.';
-    })
-    .finally(function(){
-      btn.disabled = false;
-      btn.innerHTML = 'Send Message &#9992;';
-    });
+    var subject = encodeURIComponent('Portfolio message from ' + name);
+    var body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+    var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+      + '&to=' + encodeURIComponent('mdmustafagotori@gmail.com')
+      + '&su=' + subject
+      + '&body=' + body;
+    status.style.color = '#34d399';
+    status.textContent = 'Opening Gmail... please click Send there.';
+    window.open(gmailUrl, '_blank');
   });
 </script>
 </body>
